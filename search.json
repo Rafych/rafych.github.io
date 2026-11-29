@@ -8,6 +8,7 @@ permalink: /search.json
     "title": {{ post.title | jsonify }},
     "url": {{ post.url | relative_url | jsonify }},
     "date": {{ post.date | date: "%d.%m.%Y" | jsonify }},
+    "iso": {{ post.date | date: "%Y-%m-%d" | jsonify }},
     "tags": {{ post.tags | join: " " | jsonify }},
     "excerpt": {{ post.excerpt | strip_html | strip_newlines | truncate: 180 | jsonify }}
   }{% unless forloop.last %},{% endunless %}
