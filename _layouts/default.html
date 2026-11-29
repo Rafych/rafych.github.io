@@ -86,7 +86,7 @@ window.MathJax = {
     {% assign mins = words | divided_by: 200 %}
     {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
     <p class="post-date">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d.%m.%Y" }}</time>
+      <time datetime="{{ page.date | date_to_xmlschema }}" data-date="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%d.%m.%Y" }}</time>
       <span class="post-readtime">~{{ mins }} <span data-i18n="minUnit">min</span></span>
     </p>
     <nav id="rf-toc" class="rf-toc" aria-label="Contents" hidden></nav>
@@ -173,7 +173,8 @@ var postList = RafychBlog.createListController({
   pageSize: 10,
   defaultLimit: 5,
   excludeUrl: {{ page.url | relative_url | jsonify }},
-  dict: function () { return C[currentLang]; }
+  dict: function () { return C[currentLang]; },
+  lang: function () { return currentLang; }
 });
 
 document.getElementById('search-input').addEventListener('input', function (e) {
