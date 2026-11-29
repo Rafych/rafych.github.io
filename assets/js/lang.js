@@ -13,6 +13,20 @@ window.RafychLang = (function () {
     return SUPPORTED.indexOf(norm(fallback)) !== -1 ? norm(fallback) : 'en';
   }
 
+  function pad2(n) {
+    return n < 10 ? '0' + n : String(n);
+  }
+
+  function formatDate(iso, lang) {
+    if (!iso) return '';
+    var sep = lang === 'en' ? '/' : '.';
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso));
+    if (m) return m[3] + sep + m[2] + sep + m[1];
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return pad2(d.getDate()) + sep + pad2(d.getMonth() + 1) + sep + d.getFullYear();
+  }
+
   function apply(dict, lang) {
     document.documentElement.setAttribute('lang', lang);
     if (dict.title) document.title = dict.title;
@@ -26,16 +40,11 @@ window.RafychLang = (function () {
       var pk = nodes[j].getAttribute('data-i18n-placeholder');
       if (dict[pk] !== undefined) nodes[j].setAttribute('placeholder', dict[pk]);
     }
-  }
-
-  function pad2(n) {
-    return n < 10 ? '0' + n : String(n);
-  }
-
-  function formatDate(iso) {
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return '';
-    return pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + '.' + d.getFullYear();
+    nodes = document.querySelectorAll('[data-date]');
+    for (var k = 0; k < nodes.length; k++) {
+      var formatted = formatDate(nodes[k].getAttribute('data-date'), lang);
+      if (formatted) nodes[k].textContent = formatted;
+    }
   }
 
   return { SUPPORTED_LANGS: SUPPORTED, detect: detect, apply: apply, formatDate: formatDate };

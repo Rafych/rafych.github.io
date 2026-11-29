@@ -14,7 +14,7 @@ window.RafychBlog = (function () {
           return Array.isArray(data) ? data.map(function (p) {
             var title = p.title || '';
             var hay = (title + ' ' + (p.tags || '') + ' ' + (p.excerpt || '')).toLowerCase();
-            return { name: title, url: p.url, date: p.date || '', hay: hay };
+            return { name: title, url: p.url, date: p.date || '', iso: p.iso || '', hay: hay };
           }) : [];
         })
         .catch(function () { return []; });
@@ -29,9 +29,11 @@ window.RafychBlog = (function () {
     var page = 0;
 
     function itemHtml(p) {
+      var lang = o.lang ? o.lang() : 'ru';
+      var dateText = p.iso && window.RafychLang ? RafychLang.formatDate(p.iso, lang) : p.date;
       return '<a class="blog-item" href="' + esc(p.url) + '">' +
         '<span class="blog-item-title">' + esc(p.name) + '</span>' +
-        (p.date ? '<span class="blog-item-date">' + esc(p.date) + '</span>' : '') +
+        (dateText ? '<span class="blog-item-date">' + esc(dateText) + '</span>' : '') +
       '</a>';
     }
 
