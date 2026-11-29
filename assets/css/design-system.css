@@ -29,6 +29,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(74px + env(safe-area-inset-top, 0px));
   background: var(--bg);
   -webkit-text-size-adjust: 100%;
   overflow-y: auto;
@@ -869,11 +870,13 @@ body.rf-blog-page .blog-list::-webkit-scrollbar-thumb:hover {
 
 .post-content h1,
 .post-content h2,
-.post-content h3 {
+.post-content h3,
+.post-content h4 {
   color: var(--fg);
   margin: 2rem 0 0.85rem;
   font-weight: 700;
   letter-spacing: -0.015em;
+  scroll-margin-top: calc(74px + env(safe-area-inset-top, 0px));
 }
 
 .post-content p {
