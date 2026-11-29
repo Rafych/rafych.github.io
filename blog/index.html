@@ -123,7 +123,8 @@ var postList = RafychBlog.createListController({
   listEl: document.getElementById('blog-list'),
   pagEl: document.getElementById('search-pagination'),
   pageSize: 10,
-  dict: function () { return C[currentLang]; }
+  dict: function () { return C[currentLang]; },
+  lang: function () { return currentLang; }
 });
 
 document.getElementById('search-input').addEventListener('input', function (e) {
