@@ -333,6 +333,38 @@ window.RafychFX = (function () {
     }
   }
 
+  function initScrollTop() {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'rf-top-btn';
+    btn.setAttribute('aria-label', 'Back to top');
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>';
+    document.body.appendChild(btn);
+
+    var blogList = document.body.classList.contains('rf-blog-page') ? document.getElementById('blog-list') : null;
+
+    function update() {
+      var y = (blogList && blogList.scrollHeight > blogList.clientHeight) ? blogList.scrollTop : (window.pageYOffset || document.documentElement.scrollTop || 0);
+      btn.classList.toggle('is-show', y > 260);
+    }
+
+    btn.addEventListener('click', function () {
+      var behavior = reduced ? 'auto' : 'smooth';
+      if (blogList && blogList.scrollTop > 0) {
+        if (blogList.scrollTo) blogList.scrollTo({ top: 0, behavior: behavior });
+        else blogList.scrollTop = 0;
+      } else {
+        if (window.scrollTo) {
+          try { window.scrollTo({ top: 0, behavior: behavior }); } catch (e) { window.scrollTo(0, 0); }
+        }
+      }
+    });
+
+    window.addEventListener('scroll', update, { passive: true });
+    if (blogList) blogList.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
   function initCopy() {
     each('[data-copy]', function (btn) {
       btn.addEventListener('click', function () { copy(btn.getAttribute('data-copy')); });
@@ -344,6 +376,7 @@ window.RafychFX = (function () {
       opts = opts || {};
       initPost(opts);
       initCopy();
+      initScrollTop();
       if (opts.portrait) initPortrait();
     }
   };
