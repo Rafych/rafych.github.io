@@ -17,12 +17,12 @@ window.RafychLang = (function () {
     return n < 10 ? '0' + n : String(n);
   }
 
-  function formatDate(iso, lang) {
-    if (!iso) return '';
+  function formatDate(val, lang) {
+    if (!val) return '';
     var sep = lang === 'en' ? '/' : '.';
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso));
-    if (m) return m[3] + sep + m[2] + sep + m[1];
-    var d = new Date(iso);
+    var m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(String(val));
+    if (m) return m[1] + sep + m[2] + sep + m[3];
+    var d = new Date(val);
     if (isNaN(d.getTime())) return '';
     return pad2(d.getDate()) + sep + pad2(d.getMonth() + 1) + sep + d.getFullYear();
   }
