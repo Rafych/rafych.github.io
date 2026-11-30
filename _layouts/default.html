@@ -86,7 +86,7 @@ window.MathJax = {
     {% assign mins = words | divided_by: 200 %}
     {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
     <p class="post-date">
-      <time datetime="{{ page.date | date_to_xmlschema }}" data-date="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%d.%m.%Y" }}</time>
+      <time datetime="{{ page.date | date_to_xmlschema }}" data-date="{{ page.date | date: '%d.%m.%Y' }}">{{ page.date | date: "%d.%m.%Y" }}</time>
       <span class="post-readtime">~{{ mins }} <span data-i18n="minUnit">min</span></span>
     </p>
     <nav id="rf-toc" class="rf-toc" aria-label="Contents" hidden></nav>
